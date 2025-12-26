@@ -2,28 +2,32 @@ import DIP.Solution.DataBase;
 import DIP.Solution.MongoDBDatabase;
 import DIP.Solution.MySQLDatabase;
 import DIP.Violation.OrderProcessor;
+
 import ISP.Solution.HumanWorkerISP;
 import ISP.Solution.RobotWorkerISP;
 import ISP.Violation.HumanWorker;
 import ISP.Violation.RobotWorker;
+
 import LSP.Solution.RectangleLSPs;
 import LSP.Solution.ShapeLSP;
 import LSP.Solution.SquareLSPs;
 import LSP.Violation.RectangleLSPV;
 import LSP.Violation.Square;
+
 import OCP.Solution.CircleOCP;
 import OCP.Solution.RectangleOCP;
 import OCP.Solution.Shape;
 import OCP.Violation.AreaCalculator;
 import OCP.Violation.Circle;
 import OCP.Violation.Rectangle;
+
 import SRP.Solution.BookBusnessLogic;
 import SRP.Solution.BookPrinter;
 import SRP.Solution.BookSRP;
 import SRP.Solution.BookSave;
 import SRP.Violation.Book;
 
-public class MainSOLID {
+class MainSOLID {
 
     public static void main(String[] args) {
 
@@ -36,7 +40,7 @@ public class MainSOLID {
         );
         livre.printToScreen();
         livre.saveToDatabase();
-        livre.emprunter("JIMOGNA");
+        livre.emprunter("Fabiola");
 
         System.out.println("===== SRP : Solution =====");
         BookSRP bookClean = new BookSRP(
@@ -50,7 +54,7 @@ public class MainSOLID {
         bookSaver.saveToFile(bookClean, "book.txt");
 
         BookBusnessLogic logic = new BookBusnessLogic();
-        logic.emprunter(bookClean, "jjj");
+        logic.emprunter(bookClean, "Zita");
         logic.autreService(bookClean);
 
         BookPrinter printer = new BookPrinter();
